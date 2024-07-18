@@ -2,15 +2,15 @@
 
 curl -H "X-API-KEY: edd1c9f034335f136f87ad84b625c8f1" -i "http://localhost/apisix-api/apisix/admin/routes" -X PUT -d '
 {
-  "name": "ac",
-  "id": "ac",
-  "uri": "/ac",
-    "plugin_config_id": "avenirs-access-control",
+  "name": "access-control",
+  "id": "access-control",
+  "uri": "/access-control",
+   
   
     "upstream": {
     "type": "roundrobin",
     "nodes": {
-      "avenirs-apache": 1
+      "avenirs-portfolio-security:12000": 1
     }
   }
 }'
