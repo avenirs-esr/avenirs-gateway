@@ -7,7 +7,7 @@ curl -H "X-API-KEY: $SEC_APISIX_ADMIN_KEY" -i "$END_POINT" -X PUT -d '
   "name": "back-office-docs-route",
   "id": "back-office-docs-route",
   "uri": "/avenirs-portfolio-back-office/api-docs",
-  "methods": ["GET"],
+  "methods": ["GET", "OPTIONS"],
   
   
   "upstream": {
