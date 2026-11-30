@@ -33,7 +33,10 @@ rm -f $APISIX_SCRIPT_DIR/initialization/*.generated.curl.sh && vverbose "Generat
 # Empty folder generated with root as owner if the dockers are started without proper initialization
 [ -d $APISIX_SCRIPT_DIR/../apisix-docker/example/dashboard_conf/conf.yaml ] && sudo rmdir $APISIX_SCRIPT_DIR/../apisix-docker/example/dashboard_conf/conf.yaml
 
-sudo chown $USER $APISIX_SCRIPT_DIR/../apisix-docker/example/dashboard_conf
+# Dans le conteneur d'outils, l'utilisateur du poste n'existe pas : on vise son UID,
+# et l'entrypoint rend de toute façon les fichiers au poste en fin de commande.
+DASHBOARD_CONF_DIR=$APISIX_SCRIPT_DIR/../apisix-docker/example/dashboard_conf
+[ -d "$DASHBOARD_CONF_DIR" ] && chown "${HOST_UID:-$(id -u)}" "$DASHBOARD_CONF_DIR" 2> /dev/null
 
 # Removes the overlay's files
 remove_overlay $APISIX_REPOSITORY_DIR  
