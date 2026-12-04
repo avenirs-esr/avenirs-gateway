@@ -8,7 +8,7 @@ CORS_ONLY_PLUGIN_ID="avenirs-cors-only"
 COUNT_START=10
 V1_INTERNAL_PREFIX="/_v1"
 
-SWAGGER_URLS="http://avenirs-portfolio-api:10000/avenirs-portfolio-api/api-docs http://avenirs-portfolio-back-office:10010/avenirs-portfolio-back-office/api-docs http://avenirs-portfolio-interoperability:10020/avenirs-portfolio-interoperability/api-docs http://avenirs-portfolio-security:12000/avenirs-portfolio-security/api-docs"
+SWAGGER_URLS="http://avenirs-portfolio-api:10000/avenirs-portfolio-api/api-docs http://avenirs-portfolio-back-office:10010/avenirs-portfolio-back-office/api-docs http://avenirs-portfolio-interoperability:10020/avenirs-portfolio-interoperability/api-docs http://avenirs-portfolio-security:12000/avenirs-portfolio-security/api-docs http://avenirs-portfolio-statistics:10030/avenirs-portfolio-statistics/api-docs"
 # End Section to adapt
 
 wait_for_endpoint() {
@@ -104,6 +104,12 @@ for SWAGGER_URL in $SWAGGER_URLS; do
       i=200
       UPSTREAM_NODE="avenirs-portfolio-security:12000"
       tags_line='"labels": {"": "SECURITY"},'
+      ;;
+    *avenirs-portfolio-statistics*)
+      SERVICE_PREFIX="statistics"
+      i=300
+      UPSTREAM_NODE="avenirs-portfolio-statistics:10030"
+      tags_line='"labels": {"": "STATISTICS"},'
       ;;
     *)
       echo "ERROR: unknown service $SWAGGER_URL"
