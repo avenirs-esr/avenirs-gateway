@@ -1,9 +1,9 @@
 return function(conf, ctx)
-  -- Merged OpenAPI specification, written by the avenirs-openapi-merge container in the
-  -- api-specs volume (served by Apache before).
-  local f = io.open("/usr/local/apisix/api-specs/openapi-merged.json", "r")
+  -- Merged OpenAPI specification, written by npm run routes next to apisix.yaml and copied
+  -- into the image.
+  local f = io.open("/usr/local/apisix/conf/openapi-merged.json", "r")
   if not f then
-    return 404, { message = "openapi-merged.json not generated yet" }
+    return 404, { message = "openapi-merged.json missing from the image" }
   end
   local content = f:read("*a")
   f:close()
