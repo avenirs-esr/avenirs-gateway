@@ -9,4 +9,4 @@ FROM apache/apisix:${APISIX_VERSION}
 LABEL org.opencontainers.image.source="https://github.com/avenirs-esr/avenirs-gateway"
 LABEL org.opencontainers.image.description="API gateway of Avenirs-ESR ePortfolio (Apache APISIX)"
 
-COPY conf/config.yaml conf/apisix.yaml /usr/local/apisix/conf/
+COPY conf/config.yaml conf/apisix.yaml conf/openapi-merged.json /usr/local/apisix/conf/

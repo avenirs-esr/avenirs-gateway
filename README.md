@@ -27,8 +27,8 @@ avenirs-portfolio-common (`develop`, or `PORTFOLIO_COMMON_BRANCH`).
 After a change in a plugin, in the generator or in the endpoints of a service:
 
 ```bash
-npm run routes         # rewrites conf/apisix.yaml
-npm run routes:check   # fails if conf/apisix.yaml is not up to date
+npm run routes         # rewrites conf/apisix.yaml and conf/openapi-merged.json
+npm run routes:check   # fails if one of them is not up to date
 ```
 
 The generator reads the specifications on the running services, by default those of a local
@@ -36,6 +36,10 @@ srv-dev stack (`http://localhost:<port>/<service>/api-docs`); `SPEC_URL_API`,
 `SPEC_URL_BACK_OFFICE`, `SPEC_URL_INTEROPERABILITY`, `SPEC_URL_SECURITY`, `SPEC_URL_STATISTICS`
 point elsewhere. Commit `conf/apisix.yaml` with the change: the pull request shows the routes
 that change.
+
+`conf/openapi-merged.json` is the merged specification of api, back-office, interoperability and
+statistics, served under `/api-specs/openapi-merged.json` (paths relative to `/apim/v1`). A path or
+a component defined differently by two services stops the generation.
 
 ## Runtime variables
 

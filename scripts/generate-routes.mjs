@@ -12,6 +12,9 @@
 //   OPTIONS            préflight CORS, une route par service
 // plus les routes reprises d'Apache (fronts, CAS, swagger) et la spec fusionnée.
 //
+// Écrit aussi conf/openapi-merged.json, la spec fusionnée des services api, back-office,
+// interoperability et statistics, servie sous /api-specs/openapi-merged.json.
+//
 // Sources : plugins/*.lua, certs/, et les énumérations
 // EPermission/ERole d'avenirs-portfolio-common (permissions et rôles du mock).
 
@@ -23,6 +26,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const APISIX_DIR = ROOT;
 const OUTPUT = join(APISIX_DIR, 'conf/apisix.yaml');
+const MERGED_SPEC = join(APISIX_DIR, 'conf/openapi-merged.json');
+// Services de la spec fusionnée, dans cet ordre (security n'en fait pas partie).
+const MERGED_SERVICES = ['api', 'back-office', 'interoperability', 'statistics'];
+const specs = new Map();
 const read = (path) => readFileSync(join(APISIX_DIR, path), 'utf8');
 
 // Ordre conservé d'apisix-init : à chemin et priorité égaux, la première route gagne.
@@ -76,6 +83,7 @@ async function endpoints(service) {
   const url = process.env[`SPEC_URL_${service.name.toUpperCase().replace(/-/g, '_')}`]
     || `http://localhost:${service.port}/${service.context}/api-docs`;
   const spec = JSON.parse(await fetchText(url));
+  specs.set(service.name, spec);
   const byUri = new Map();
   for (const [path, operations] of Object.entries(spec.paths || {})) {
     const uri = path.replace(/\{[^}]+\}/g, '*');
@@ -208,6 +216,48 @@ function toYaml(value, indent = '') {
   return lines.join('\n');
 }
 
+// Spec fusionnée : chemins et composants des services, sans les endpoints techniques, servis
+// sous /apim/v1. Un operationId déjà pris reçoit un suffixe (upload1), comme le faisait
+// openapi-merge-cli ; un chemin ou un composant défini différemment par deux services arrête
+// la génération.
+function mergedSpec() {
+  const [first] = MERGED_SERVICES.map((name) => specs.get(name));
+  const merged = {
+    openapi: first.openapi,
+    info: { title: 'Avenirs Portfolio API', version: first.info?.version ?? '' },
+    servers: [{ url: '/apim/v1', description: 'Gateway, session mode' }],
+    paths: {},
+    components: {},
+  };
+  const operationIds = new Set();
+  const uniqueId = (id) => {
+    let unique = id;
+    for (let n = 1; operationIds.has(unique); n++) unique = `${id}${n}`;
+    operationIds.add(unique);
+    return unique;
+  };
+  for (const name of MERGED_SERVICES) {
+    const spec = specs.get(name);
+    for (const [path, item] of Object.entries(spec.paths || {})) {
+      if (path.startsWith('/health') || path.startsWith('/actuator')) continue;
+      if (merged.paths[path]) throw new Error(`openapi-merged: path ${path} defined twice (${name})`);
+      merged.paths[path] = Object.fromEntries(Object.entries(item).map(([method, operation]) =>
+        [method, operation?.operationId ? { ...operation, operationId: uniqueId(operation.operationId) } : operation]));
+    }
+    for (const [section, items] of Object.entries(spec.components || {})) {
+      merged.components[section] ??= {};
+      for (const [key, value] of Object.entries(items)) {
+        const current = merged.components[section][key];
+        if (current && JSON.stringify(current) !== JSON.stringify(value)) {
+          throw new Error(`openapi-merged: components.${section}.${key} differs between services (${name})`);
+        }
+        merged.components[section][key] = value;
+      }
+    }
+  }
+  return `${JSON.stringify(merged, null, 2)}\n`;
+}
+
 async function generate() {
   const grants = await mockGrants();
   const mock = read('plugins/access-control-mock.lua')
@@ -239,16 +289,23 @@ async function generate() {
   return `${header}${toYaml(config)}\n#END\n`;
 }
 
-const content = await generate();
+const outputs = [[OUTPUT, await generate()], [MERGED_SPEC, mergedSpec()]];
+const name = (file) => file.slice(APISIX_DIR.length + 1);
 if (process.argv.includes('--check')) {
-  let current = '';
-  try { current = readFileSync(OUTPUT, 'utf8'); } catch { /* absent */ }
-  if (current !== content) {
-    console.error('conf/apisix.yaml is not up to date: run npm run routes');
-    process.exit(1);
+  let stale = false;
+  for (const [file, content] of outputs) {
+    let current = '';
+    try { current = readFileSync(file, 'utf8'); } catch { /* absent */ }
+    if (current !== content) {
+      console.error(`${name(file)} is not up to date: run npm run routes`);
+      stale = true;
+    }
   }
-  console.log('conf/apisix.yaml is up to date');
+  if (stale) process.exit(1);
+  console.log('conf/apisix.yaml and conf/openapi-merged.json are up to date');
 } else {
-  writeFileSync(OUTPUT, content);
-  console.log(`conf/apisix.yaml written (${content.split('\n').length} lines)`);
+  for (const [file, content] of outputs) {
+    writeFileSync(file, content);
+    console.log(`${name(file)} written (${content.split('\n').length} lines)`);
+  }
 }
