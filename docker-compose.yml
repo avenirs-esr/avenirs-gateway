@@ -11,6 +11,8 @@ services:
     environment:
       # Read by the access-control-mock plugin (signature of the security context).
       AVENIRS_PORTFOLIO_HMAC_SECRET: ${AVENIRS_PORTFOLIO_HMAC_SECRET:?AVENIRS_PORTFOLIO_HMAC_SECRET missing from .secrets.env}
+      # /apim routes with fixed tokens: local machines only (see scripts/srv-dev-bootstrap.sh).
+      AVENIRS_APISIX_MOCK_ENABLED: ${AVENIRS_APISIX_MOCK_ENABLED:-false}
     volumes:
       - ./config.yaml:/usr/local/apisix/conf/config.yaml:ro
       - ./apisix.yaml:/usr/local/apisix/conf/apisix.yaml:ro

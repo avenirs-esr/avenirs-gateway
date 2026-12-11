@@ -69,6 +69,12 @@ plugin_configs:
                               return
                             end
 
+                            -- Fixed tokens: developer machines only. AVENIRS_APISIX_MOCK_ENABLED is written
+                            -- to .env by the bootstrap (true on a local machine, false on the servers).
+                            if "${{AVENIRS_APISIX_MOCK_ENABLED:=false}}" ~= "true" then
+                              return 404, { message = "Not Found" }
+                            end
+
                             local core = require("apisix.core");
                             local http = require("resty.http");
                             local hmac = require("resty.hmac");
