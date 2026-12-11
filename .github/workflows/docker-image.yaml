@@ -1,0 +1,44 @@
+name: Docker image
+
+# Checks that APISIX starts with the configuration of the repository, then builds the image and
+# publishes it as ghcr.io/avenirs-esr/avenirs-gateway (tags: branch, git tag, sha-<commit>;
+# linux/amd64 and linux/arm64). On a pull request the image is only built, to validate it.
+on:
+  push:
+    branches: [ develop ]
+    tags: [ '*' ]
+  pull_request:
+    branches: [ develop ]
+  workflow_dispatch:
+
+jobs:
+  config:
+    name: APISIX loads the configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the gateway
+        run: |
+          docker build -t gateway:ci .
+          docker run -d --name gateway -p 9080:9080 \
+            -e AVENIRS_PORTFOLIO_HMAC_SECRET=ci -e AVENIRS_APISIX_MOCK_ENABLED=true gateway:ci
+      - name: Answer on a route of the configuration
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS http://localhost:9080/apim/v1/me \
+              -H 'Origin: http://localhost:5173' -H 'Access-Control-Request-Method: GET' || true)
+            [ "$code" = "200" ] && { echo "CORS preflight: $code"; exit 0; }
+            sleep 2
+          done
+          docker logs gateway
+          echo "::error::APISIX did not answer the preflight of /apim/v1/me (last code: $code)"
+          exit 1
+
+  call-docker-image:
+    needs: config
+    uses: avenirs-esr/avenirs-workflows/.github/workflows/docker-image-workflow.yaml@main
+    with:
+      image_name: avenirs-gateway
+    permissions:
+      contents: read
+      packages: write
