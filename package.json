@@ -1,0 +1,11 @@
+{
+  "name": "avenirs-gateway",
+  "private": true,
+  "type": "module",
+  "description": "API gateway of Avenirs-ESR ePortfolio: routes generator of Apache APISIX",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "routes": "node scripts/generate-routes.mjs",
+    "routes:check": "node scripts/generate-routes.mjs --check"
+  }
+}
