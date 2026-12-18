@@ -41,6 +41,14 @@ that change.
 statistics, served under `/api-specs/openapi-merged.json` (paths relative to `/apim/v1`). A path or
 a component defined differently by two services stops the generation.
 
+### On the servers
+
+The deployment (`scripts/refresh_routes.sh` of avenirs-deployment) generates the routes again from
+the specifications of the deployed services, with the generator of the image
+(`/opt/avenirs-gateway`), and copies them into the running container: APISIX reloads them without
+restarting. The committed files are the routes of the image: used on developer machines, and on a
+server until the next generation. They still have to be updated with `npm run routes`.
+
 ## Runtime variables
 
 | Variable | Use |

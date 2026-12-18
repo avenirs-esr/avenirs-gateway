@@ -5,6 +5,10 @@
 //                                    OpenAPI sont lues sur les services)
 //   npm run routes:check             échoue si le fichier committé n'est pas à jour
 //
+// Au déploiement (avenirs-deployment), le générateur embarqué dans l'image est lancé avec :
+//   SPEC_DIR     dossier des specs déjà lues (<service>.json), au lieu des services
+//   ROUTES_DIR   dossier où écrire apisix.yaml et openapi-merged.json, au lieu de conf/
+//
 // Une route par endpoint documenté dans l'OpenAPI de chaque service, comme le faisait
 // apisix-init au démarrage, mais écrite une fois, relue en PR et rechargée à chaud :
 //   /apim/<chemin>     ancien mode, plugin access-control-mock
@@ -20,13 +24,14 @@
 
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const APISIX_DIR = ROOT;
-const OUTPUT = join(APISIX_DIR, 'conf/apisix.yaml');
-const MERGED_SPEC = join(APISIX_DIR, 'conf/openapi-merged.json');
+const ROUTES_DIR = process.env.ROUTES_DIR ? resolve(process.env.ROUTES_DIR) : join(APISIX_DIR, 'conf');
+const OUTPUT = join(ROUTES_DIR, 'apisix.yaml');
+const MERGED_SPEC = join(ROUTES_DIR, 'openapi-merged.json');
 // Services de la spec fusionnée, dans cet ordre (security n'en fait pas partie).
 const MERGED_SERVICES = ['api', 'back-office', 'interoperability', 'statistics'];
 const specs = new Map();
@@ -78,11 +83,16 @@ async function mockGrants() {
   return { authorities: list(authorities), roles: list(roleNames) };
 }
 
-// Endpoints documentés d'un service : chemin (paramètres remplacés par *) et méthodes.
-async function endpoints(service) {
+async function readSpec(service) {
+  if (process.env.SPEC_DIR) return readFileSync(join(process.env.SPEC_DIR, `${service.name}.json`), 'utf8');
   const url = process.env[`SPEC_URL_${service.name.toUpperCase().replace(/-/g, '_')}`]
     || `http://localhost:${service.port}/${service.context}/api-docs`;
-  const spec = JSON.parse(await fetchText(url));
+  return fetchText(url);
+}
+
+// Endpoints documentés d'un service : chemin (paramètres remplacés par *) et méthodes.
+async function endpoints(service) {
+  const spec = JSON.parse(await readSpec(service));
   specs.set(service.name, spec);
   const byUri = new Map();
   for (const [path, operations] of Object.entries(spec.paths || {})) {
@@ -93,6 +103,8 @@ async function endpoints(service) {
       byUri.get(uri).add(method.toUpperCase());
     }
   }
+  // Une spec vide supprimerait toutes les routes du service.
+  if (!byUri.size) throw new Error(`${service.name}: no endpoint in its OpenAPI specification`);
   return [...byUri.entries()].sort(([a], [b]) => a.localeCompare(b))
     .map(([uri, methods]) => ({ uri, methods: [...methods].sort() }));
 }
@@ -290,7 +302,7 @@ async function generate() {
 }
 
 const outputs = [[OUTPUT, await generate()], [MERGED_SPEC, mergedSpec()]];
-const name = (file) => file.slice(APISIX_DIR.length + 1);
+const name = (file) => (process.env.ROUTES_DIR ? file : file.slice(APISIX_DIR.length + 1));
 if (process.argv.includes('--check')) {
   let stale = false;
   for (const [file, content] of outputs) {
