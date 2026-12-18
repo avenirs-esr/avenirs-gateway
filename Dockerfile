@@ -10,3 +10,9 @@ LABEL org.opencontainers.image.source="https://github.com/avenirs-esr/avenirs-ga
 LABEL org.opencontainers.image.description="API gateway of Avenirs-ESR ePortfolio (Apache APISIX)"
 
 COPY conf/config.yaml conf/apisix.yaml conf/openapi-merged.json /usr/local/apisix/conf/
+
+# Generator of the routes and its sources. Not used by APISIX: the deployment scripts extract them
+# to generate the routes of the deployed services, with the plugins of this version of the image.
+COPY scripts /opt/avenirs-gateway/scripts
+COPY plugins /opt/avenirs-gateway/plugins
+COPY certs /opt/avenirs-gateway/certs

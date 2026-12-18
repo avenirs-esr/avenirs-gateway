@@ -1,7 +1,4 @@
 .git
 .github
 node_modules
-scripts
-plugins
-certs
 *.md
