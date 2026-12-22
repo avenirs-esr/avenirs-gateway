@@ -4873,134 +4873,6 @@
         }
       }
     },
-    "/back-office/external-users": {
-      "get": {
-        "tags": [
-          "external-user-controller"
-        ],
-        "operationId": "getExternalUsers",
-        "parameters": [
-          {
-            "name": "institutionId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "groupId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ExternalUserDTO"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "external-user-controller"
-        ],
-        "operationId": "updateAll",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExternalUserData"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ExternalUserDTO"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "external-user-controller"
-        ],
-        "operationId": "createAll",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExternalUserData"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExternalUserImportSummaryResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/back-office/config/website-content/setup/alert": {
       "get": {
         "tags": [
@@ -5042,232 +4914,6 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/AlertConfigurationDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/admin/institutions": {
-      "get": {
-        "tags": [
-          "institution-admin-controller"
-        ],
-        "operationId": "findAll",
-        "parameters": [
-          {
-            "name": "parentId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "PRIMARY",
-                "SECONDARY"
-              ]
-            }
-          },
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/InstitutionResponse"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "institution-admin-controller"
-        ],
-        "operationId": "updateAll_1",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/InstitutionData"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/InstitutionResponse"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "institution-admin-controller"
-        ],
-        "operationId": "createAll_1",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/InstitutionData"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/InstitutionImportSummaryResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/admin/groups": {
-      "put": {
-        "tags": [
-          "group-provisioning-controller"
-        ],
-        "operationId": "updateAll_2",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/GroupData"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/GroupResponse"
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "group-provisioning-controller"
-        ],
-        "operationId": "createAll_2",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/GroupData"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/GroupImportSummaryResponse"
                 }
               }
             }
@@ -5611,73 +5257,6 @@
         }
       }
     },
-    "/back-office/seeder/reset": {
-      "post": {
-        "tags": [
-          "seeder-controller"
-        ],
-        "operationId": "resetAndSeed",
-        "parameters": [
-          {
-            "name": "X-ADMIN-TOKEN",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/back-office/institutions/administrators/{userId}": {
-      "post": {
-        "tags": [
-          "institution-administrator-controller"
-        ],
-        "operationId": "designateInstitutionAdministrator",
-        "parameters": [
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DesignateInstitutionAdministratorRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/InstitutionAdministratorDTO"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/back-office/files": {
       "post": {
         "tags": [
@@ -5900,6 +5479,618 @@
         }
       }
     },
+    "/back-office/tools/available": {
+      "get": {
+        "tags": [
+          "tool-controller"
+        ],
+        "operationId": "getAvailableTools",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/EToolType"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseToolDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/tools/available/{toolId}": {
+      "get": {
+        "tags": [
+          "tool-controller"
+        ],
+        "operationId": "getAvailableTool",
+        "parameters": [
+          {
+            "name": "toolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/storage/{fileId}": {
+      "get": {
+        "tags": [
+          "storage-controller"
+        ],
+        "operationId": "getResourceByFileId1",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/config/website-content/build-life-project": {
+      "get": {
+        "tags": [
+          "website-content-controller"
+        ],
+        "operationId": "getBuildLifeProjectConfig",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildLifeProjectConfigDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/config/website-content/alert/message": {
+      "get": {
+        "tags": [
+          "website-content-controller"
+        ],
+        "operationId": "getAlertMessage",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertMessageDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/config/additional-skills": {
+      "get": {
+        "tags": [
+          "additional-skill-config-controller"
+        ],
+        "operationId": "getAdditionalSkillConfig",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdditionalSkillConfigurationDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/cgu/latest": {
+      "get": {
+        "tags": [
+          "cgu-controller"
+        ],
+        "operationId": "getLatestCgu",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CguDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/external-users": {
+      "get": {
+        "tags": [
+          "external-user-controller"
+        ],
+        "operationId": "getExternalUsers",
+        "parameters": [
+          {
+            "name": "institutionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "groupId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExternalUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "external-user-controller"
+        ],
+        "operationId": "updateAll",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ExternalUserData"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExternalUserDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "external-user-controller"
+        ],
+        "operationId": "createAll",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ExternalUserData"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalUserImportSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/admin/institutions": {
+      "get": {
+        "tags": [
+          "institution-admin-controller"
+        ],
+        "operationId": "findAll",
+        "parameters": [
+          {
+            "name": "parentId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PRIMARY",
+                "SECONDARY"
+              ]
+            }
+          },
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstitutionResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "institution-admin-controller"
+        ],
+        "operationId": "updateAll_1",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/InstitutionData"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstitutionResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "institution-admin-controller"
+        ],
+        "operationId": "createAll_1",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/InstitutionData"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstitutionImportSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/admin/groups": {
+      "put": {
+        "tags": [
+          "group-provisioning-controller"
+        ],
+        "operationId": "updateAll_2",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GroupData"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GroupResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "group-provisioning-controller"
+        ],
+        "operationId": "createAll_2",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GroupData"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupImportSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/back-office/seeder/reset": {
+      "post": {
+        "tags": [
+          "seeder-controller"
+        ],
+        "operationId": "resetAndSeed",
+        "parameters": [
+          {
+            "name": "X-ADMIN-TOKEN",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/back-office/institutions/administrators/{userId}": {
+      "post": {
+        "tags": [
+          "institution-administrator-controller"
+        ],
+        "operationId": "designateInstitutionAdministrator",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignateInstitutionAdministratorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InstitutionAdministratorDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/back-office/admin/external-users/{externalUserId}/affiliations": {
       "post": {
         "tags": [
@@ -6085,117 +6276,6 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ExternalUserDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/tools/available": {
-      "get": {
-        "tags": [
-          "tool-controller"
-        ],
-        "operationId": "getAvailableTools",
-        "parameters": [
-          {
-            "name": "type",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/EToolType"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/PagedResponseToolDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/tools/available/{toolId}": {
-      "get": {
-        "tags": [
-          "tool-controller"
-        ],
-        "operationId": "getAvailableTool",
-        "parameters": [
-          {
-            "name": "toolId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ToolDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/storage/{fileId}": {
-      "get": {
-        "tags": [
-          "storage-controller"
-        ],
-        "operationId": "getResourceByFileId1",
-        "parameters": [
-          {
-            "name": "fileId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
                 }
               }
             }
@@ -6773,46 +6853,6 @@
         }
       }
     },
-    "/back-office/config/website-content/build-life-project": {
-      "get": {
-        "tags": [
-          "website-content-controller"
-        ],
-        "operationId": "getBuildLifeProjectConfig",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/BuildLifeProjectConfigDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/config/website-content/alert/message": {
-      "get": {
-        "tags": [
-          "website-content-controller"
-        ],
-        "operationId": "getAlertMessage",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/AlertMessageDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/back-office/config/institution/{institutionId}": {
       "get": {
         "tags": [
@@ -6837,46 +6877,6 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/InstitutionConfigurationElements"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/config/additional-skills": {
-      "get": {
-        "tags": [
-          "additional-skill-config-controller"
-        ],
-        "operationId": "getAdditionalSkillConfig",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdditionalSkillConfigurationDTO"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/back-office/cgu/latest": {
-      "get": {
-        "tags": [
-          "cgu-controller"
-        ],
-        "operationId": "getLatestCgu",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/CguDTO"
                 }
               }
             }

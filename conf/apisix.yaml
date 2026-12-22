@@ -474,6 +474,10 @@ upstreams:
     type: "roundrobin"
     nodes:
       "avenirs-portfolio-api:10000": 1
+  - id: "platform"
+    type: "roundrobin"
+    nodes:
+      "avenirs-portfolio-platform:10040": 1
   - id: "back-office"
     type: "roundrobin"
     nodes:
@@ -2551,6 +2555,393 @@ routes:
     priority: 1000
     plugin_config_id: "cors-only"
     upstream_id: "api"
+  - id: "platform-legacy-603e34a5b8"
+    name: "platform legacy /apim/back-office/cgu"
+    uri: "/apim/back-office/cgu"
+    methods: ["POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-ba433070e4"
+    name: "platform v1 /apim/v1/back-office/cgu"
+    uri: "/apim/v1/back-office/cgu"
+    methods: ["POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-8cc0e760c1"
+    name: "platform legacy /apim/back-office/cgu/latest"
+    uri: "/apim/back-office/cgu/latest"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-1229d9b701"
+    name: "platform v1 /apim/v1/back-office/cgu/latest"
+    uri: "/apim/v1/back-office/cgu/latest"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-4c32bf60a2"
+    name: "platform legacy /apim/back-office/config/additional-skills"
+    uri: "/apim/back-office/config/additional-skills"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-1a634c1ea9"
+    name: "platform v1 /apim/v1/back-office/config/additional-skills"
+    uri: "/apim/v1/back-office/config/additional-skills"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-421531d242"
+    name: "platform legacy /apim/back-office/config/additional-skills/setup"
+    uri: "/apim/back-office/config/additional-skills/setup"
+    methods: ["GET", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-144b709f5e"
+    name: "platform v1 /apim/v1/back-office/config/additional-skills/setup"
+    uri: "/apim/v1/back-office/config/additional-skills/setup"
+    methods: ["GET", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-a5a53ae1fa"
+    name: "platform legacy /apim/back-office/config/traces"
+    uri: "/apim/back-office/config/traces"
+    methods: ["GET", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-9d0e8223c8"
+    name: "platform v1 /apim/v1/back-office/config/traces"
+    uri: "/apim/v1/back-office/config/traces"
+    methods: ["GET", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-c70824fa44"
+    name: "platform legacy /apim/back-office/config/website-content/alert/message"
+    uri: "/apim/back-office/config/website-content/alert/message"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-06ee65e546"
+    name: "platform v1 /apim/v1/back-office/config/website-content/alert/message"
+    uri: "/apim/v1/back-office/config/website-content/alert/message"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-afcf1ba06e"
+    name: "platform legacy /apim/back-office/config/website-content/build-life-project"
+    uri: "/apim/back-office/config/website-content/build-life-project"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-0bb881795d"
+    name: "platform v1 /apim/v1/back-office/config/website-content/build-life-project"
+    uri: "/apim/v1/back-office/config/website-content/build-life-project"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-524445f201"
+    name: "platform legacy /apim/back-office/config/website-content/setup/alert"
+    uri: "/apim/back-office/config/website-content/setup/alert"
+    methods: ["GET", "PUT"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-9931192a95"
+    name: "platform v1 /apim/v1/back-office/config/website-content/setup/alert"
+    uri: "/apim/v1/back-office/config/website-content/setup/alert"
+    methods: ["GET", "PUT"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-83cf716f38"
+    name: "platform legacy /apim/back-office/config/website-content/setup/build-life-project"
+    uri: "/apim/back-office/config/website-content/setup/build-life-project"
+    methods: ["GET", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-8fbfdcd9dc"
+    name: "platform v1 /apim/v1/back-office/config/website-content/setup/build-life-project"
+    uri: "/apim/v1/back-office/config/website-content/setup/build-life-project"
+    methods: ["GET", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-206ddad4cb"
+    name: "platform legacy /apim/back-office/files"
+    uri: "/apim/back-office/files"
+    methods: ["POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-6d6d3a734a"
+    name: "platform v1 /apim/v1/back-office/files"
+    uri: "/apim/v1/back-office/files"
+    methods: ["POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-b501d5411c"
+    name: "platform legacy /apim/back-office/storage/*"
+    uri: "/apim/back-office/storage/*"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-d4fec7a5e0"
+    name: "platform v1 /apim/v1/back-office/storage/*"
+    uri: "/apim/v1/back-office/storage/*"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-265d4dc7e8"
+    name: "platform legacy /apim/back-office/tools/available"
+    uri: "/apim/back-office/tools/available"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-b316f4a6d6"
+    name: "platform v1 /apim/v1/back-office/tools/available"
+    uri: "/apim/v1/back-office/tools/available"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-0c530f2d5a"
+    name: "platform legacy /apim/back-office/tools/available/*"
+    uri: "/apim/back-office/tools/available/*"
+    methods: ["GET"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-f1d9354699"
+    name: "platform v1 /apim/v1/back-office/tools/available/*"
+    uri: "/apim/v1/back-office/tools/available/*"
+    methods: ["GET"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-6b9094e1c4"
+    name: "platform legacy /apim/back-office/tools/local"
+    uri: "/apim/back-office/tools/local"
+    methods: ["DELETE", "GET", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-bfc79fa961"
+    name: "platform v1 /apim/v1/back-office/tools/local"
+    uri: "/apim/v1/back-office/tools/local"
+    methods: ["DELETE", "GET", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-cbe86cacce"
+    name: "platform legacy /apim/back-office/tools/local/*"
+    uri: "/apim/back-office/tools/local/*"
+    methods: ["GET", "PUT"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-4f152934e5"
+    name: "platform v1 /apim/v1/back-office/tools/local/*"
+    uri: "/apim/v1/back-office/tools/local/*"
+    methods: ["GET", "PUT"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-99ada2f32c"
+    name: "platform legacy /apim/back-office/tools/local/*/banner"
+    uri: "/apim/back-office/tools/local/*/banner"
+    methods: ["DELETE", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-14fb621aeb"
+    name: "platform v1 /apim/v1/back-office/tools/local/*/banner"
+    uri: "/apim/v1/back-office/tools/local/*/banner"
+    methods: ["DELETE", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-3e4f0f2895"
+    name: "platform legacy /apim/back-office/tools/national"
+    uri: "/apim/back-office/tools/national"
+    methods: ["DELETE", "GET", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-dc6efe45e6"
+    name: "platform v1 /apim/v1/back-office/tools/national"
+    uri: "/apim/v1/back-office/tools/national"
+    methods: ["DELETE", "GET", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-97ca1ba108"
+    name: "platform legacy /apim/back-office/tools/national/*"
+    uri: "/apim/back-office/tools/national/*"
+    methods: ["GET", "PUT"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-c65d2312af"
+    name: "platform v1 /apim/v1/back-office/tools/national/*"
+    uri: "/apim/v1/back-office/tools/national/*"
+    methods: ["GET", "PUT"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-legacy-949affdaab"
+    name: "platform legacy /apim/back-office/tools/national/*/banner"
+    uri: "/apim/back-office/tools/national/*/banner"
+    methods: ["DELETE", "POST"]
+    priority: 1
+    plugin_config_id: "access-control-mock"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-v1-fd97052e85"
+    name: "platform v1 /apim/v1/back-office/tools/national/*/banner"
+    uri: "/apim/v1/back-office/tools/national/*/banner"
+    methods: ["DELETE", "POST"]
+    priority: 10
+    plugin_config_id: "access-control-session-v1"
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim/v1(/.*)", "$1"]
+    upstream_id: "platform"
+  - id: "platform-options"
+    name: "platform CORS preflight"
+    uris: ["/apim/back-office/cgu", "/apim/v1/back-office/cgu", "/apim/back-office/cgu/latest", "/apim/v1/back-office/cgu/latest", "/apim/back-office/config/additional-skills", "/apim/v1/back-office/config/additional-skills", "/apim/back-office/config/additional-skills/setup", "/apim/v1/back-office/config/additional-skills/setup", "/apim/back-office/config/traces", "/apim/v1/back-office/config/traces", "/apim/back-office/config/website-content/alert/message", "/apim/v1/back-office/config/website-content/alert/message", "/apim/back-office/config/website-content/build-life-project", "/apim/v1/back-office/config/website-content/build-life-project", "/apim/back-office/config/website-content/setup/alert", "/apim/v1/back-office/config/website-content/setup/alert", "/apim/back-office/config/website-content/setup/build-life-project", "/apim/v1/back-office/config/website-content/setup/build-life-project", "/apim/back-office/files", "/apim/v1/back-office/files", "/apim/back-office/storage/*", "/apim/v1/back-office/storage/*", "/apim/back-office/tools/available", "/apim/v1/back-office/tools/available", "/apim/back-office/tools/available/*", "/apim/v1/back-office/tools/available/*", "/apim/back-office/tools/local", "/apim/v1/back-office/tools/local", "/apim/back-office/tools/local/*", "/apim/v1/back-office/tools/local/*", "/apim/back-office/tools/local/*/banner", "/apim/v1/back-office/tools/local/*/banner", "/apim/back-office/tools/national", "/apim/v1/back-office/tools/national", "/apim/back-office/tools/national/*", "/apim/v1/back-office/tools/national/*", "/apim/back-office/tools/national/*/banner", "/apim/v1/back-office/tools/national/*/banner"]
+    methods: ["OPTIONS"]
+    priority: 1000
+    plugin_config_id: "cors-only"
+    upstream_id: "platform"
   - id: "back-office-legacy-dcbc7bab4d"
     name: "back-office legacy /apim/back-office/access/*/statistic-scope"
     uri: "/apim/back-office/access/*/statistic-scope"
@@ -2871,86 +3262,6 @@ routes:
       proxy-rewrite:
         regex_uri: ["^/apim/v1(/.*)", "$1"]
     upstream_id: "back-office"
-  - id: "back-office-legacy-603e34a5b8"
-    name: "back-office legacy /apim/back-office/cgu"
-    uri: "/apim/back-office/cgu"
-    methods: ["POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-ba433070e4"
-    name: "back-office v1 /apim/v1/back-office/cgu"
-    uri: "/apim/v1/back-office/cgu"
-    methods: ["POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-8cc0e760c1"
-    name: "back-office legacy /apim/back-office/cgu/latest"
-    uri: "/apim/back-office/cgu/latest"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-1229d9b701"
-    name: "back-office v1 /apim/v1/back-office/cgu/latest"
-    uri: "/apim/v1/back-office/cgu/latest"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-4c32bf60a2"
-    name: "back-office legacy /apim/back-office/config/additional-skills"
-    uri: "/apim/back-office/config/additional-skills"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-1a634c1ea9"
-    name: "back-office v1 /apim/v1/back-office/config/additional-skills"
-    uri: "/apim/v1/back-office/config/additional-skills"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-421531d242"
-    name: "back-office legacy /apim/back-office/config/additional-skills/setup"
-    uri: "/apim/back-office/config/additional-skills/setup"
-    methods: ["GET", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-144b709f5e"
-    name: "back-office v1 /apim/v1/back-office/config/additional-skills/setup"
-    uri: "/apim/v1/back-office/config/additional-skills/setup"
-    methods: ["GET", "POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
   - id: "back-office-legacy-8a26dccf28"
     name: "back-office legacy /apim/back-office/config/institution/*"
     uri: "/apim/back-office/config/institution/*"
@@ -2965,106 +3276,6 @@ routes:
     name: "back-office v1 /apim/v1/back-office/config/institution/*"
     uri: "/apim/v1/back-office/config/institution/*"
     methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-a5a53ae1fa"
-    name: "back-office legacy /apim/back-office/config/traces"
-    uri: "/apim/back-office/config/traces"
-    methods: ["GET", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-9d0e8223c8"
-    name: "back-office v1 /apim/v1/back-office/config/traces"
-    uri: "/apim/v1/back-office/config/traces"
-    methods: ["GET", "POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-c70824fa44"
-    name: "back-office legacy /apim/back-office/config/website-content/alert/message"
-    uri: "/apim/back-office/config/website-content/alert/message"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-06ee65e546"
-    name: "back-office v1 /apim/v1/back-office/config/website-content/alert/message"
-    uri: "/apim/v1/back-office/config/website-content/alert/message"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-afcf1ba06e"
-    name: "back-office legacy /apim/back-office/config/website-content/build-life-project"
-    uri: "/apim/back-office/config/website-content/build-life-project"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-0bb881795d"
-    name: "back-office v1 /apim/v1/back-office/config/website-content/build-life-project"
-    uri: "/apim/v1/back-office/config/website-content/build-life-project"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-524445f201"
-    name: "back-office legacy /apim/back-office/config/website-content/setup/alert"
-    uri: "/apim/back-office/config/website-content/setup/alert"
-    methods: ["GET", "PUT"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-9931192a95"
-    name: "back-office v1 /apim/v1/back-office/config/website-content/setup/alert"
-    uri: "/apim/v1/back-office/config/website-content/setup/alert"
-    methods: ["GET", "PUT"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-83cf716f38"
-    name: "back-office legacy /apim/back-office/config/website-content/setup/build-life-project"
-    uri: "/apim/back-office/config/website-content/setup/build-life-project"
-    methods: ["GET", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-8fbfdcd9dc"
-    name: "back-office v1 /apim/v1/back-office/config/website-content/setup/build-life-project"
-    uri: "/apim/v1/back-office/config/website-content/setup/build-life-project"
-    methods: ["GET", "POST"]
     priority: 10
     plugin_config_id: "access-control-session-v1"
     plugins:
@@ -3271,26 +3482,6 @@ routes:
       proxy-rewrite:
         regex_uri: ["^/apim/v1(/.*)", "$1"]
     upstream_id: "back-office"
-  - id: "back-office-legacy-206ddad4cb"
-    name: "back-office legacy /apim/back-office/files"
-    uri: "/apim/back-office/files"
-    methods: ["POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-6d6d3a734a"
-    name: "back-office v1 /apim/v1/back-office/files"
-    uri: "/apim/v1/back-office/files"
-    methods: ["POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
   - id: "back-office-legacy-1020901a78"
     name: "back-office legacy /apim/back-office/groups"
     uri: "/apim/back-office/groups"
@@ -3431,186 +3622,6 @@ routes:
       proxy-rewrite:
         regex_uri: ["^/apim/v1(/.*)", "$1"]
     upstream_id: "back-office"
-  - id: "back-office-legacy-b501d5411c"
-    name: "back-office legacy /apim/back-office/storage/*"
-    uri: "/apim/back-office/storage/*"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-d4fec7a5e0"
-    name: "back-office v1 /apim/v1/back-office/storage/*"
-    uri: "/apim/v1/back-office/storage/*"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-265d4dc7e8"
-    name: "back-office legacy /apim/back-office/tools/available"
-    uri: "/apim/back-office/tools/available"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-b316f4a6d6"
-    name: "back-office v1 /apim/v1/back-office/tools/available"
-    uri: "/apim/v1/back-office/tools/available"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-0c530f2d5a"
-    name: "back-office legacy /apim/back-office/tools/available/*"
-    uri: "/apim/back-office/tools/available/*"
-    methods: ["GET"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-f1d9354699"
-    name: "back-office v1 /apim/v1/back-office/tools/available/*"
-    uri: "/apim/v1/back-office/tools/available/*"
-    methods: ["GET"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-6b9094e1c4"
-    name: "back-office legacy /apim/back-office/tools/local"
-    uri: "/apim/back-office/tools/local"
-    methods: ["DELETE", "GET", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-bfc79fa961"
-    name: "back-office v1 /apim/v1/back-office/tools/local"
-    uri: "/apim/v1/back-office/tools/local"
-    methods: ["DELETE", "GET", "POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-cbe86cacce"
-    name: "back-office legacy /apim/back-office/tools/local/*"
-    uri: "/apim/back-office/tools/local/*"
-    methods: ["GET", "PUT"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-4f152934e5"
-    name: "back-office v1 /apim/v1/back-office/tools/local/*"
-    uri: "/apim/v1/back-office/tools/local/*"
-    methods: ["GET", "PUT"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-99ada2f32c"
-    name: "back-office legacy /apim/back-office/tools/local/*/banner"
-    uri: "/apim/back-office/tools/local/*/banner"
-    methods: ["DELETE", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-14fb621aeb"
-    name: "back-office v1 /apim/v1/back-office/tools/local/*/banner"
-    uri: "/apim/v1/back-office/tools/local/*/banner"
-    methods: ["DELETE", "POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-3e4f0f2895"
-    name: "back-office legacy /apim/back-office/tools/national"
-    uri: "/apim/back-office/tools/national"
-    methods: ["DELETE", "GET", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-dc6efe45e6"
-    name: "back-office v1 /apim/v1/back-office/tools/national"
-    uri: "/apim/v1/back-office/tools/national"
-    methods: ["DELETE", "GET", "POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-97ca1ba108"
-    name: "back-office legacy /apim/back-office/tools/national/*"
-    uri: "/apim/back-office/tools/national/*"
-    methods: ["GET", "PUT"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-c65d2312af"
-    name: "back-office v1 /apim/v1/back-office/tools/national/*"
-    uri: "/apim/v1/back-office/tools/national/*"
-    methods: ["GET", "PUT"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-legacy-949affdaab"
-    name: "back-office legacy /apim/back-office/tools/national/*/banner"
-    uri: "/apim/back-office/tools/national/*/banner"
-    methods: ["DELETE", "POST"]
-    priority: 1
-    plugin_config_id: "access-control-mock"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim(/.*)", "$1"]
-    upstream_id: "back-office"
-  - id: "back-office-v1-fd97052e85"
-    name: "back-office v1 /apim/v1/back-office/tools/national/*/banner"
-    uri: "/apim/v1/back-office/tools/national/*/banner"
-    methods: ["DELETE", "POST"]
-    priority: 10
-    plugin_config_id: "access-control-session-v1"
-    plugins:
-      proxy-rewrite:
-        regex_uri: ["^/apim/v1(/.*)", "$1"]
-    upstream_id: "back-office"
   - id: "back-office-legacy-bf039f2e95"
     name: "back-office legacy /apim/health/seeding"
     uri: "/apim/health/seeding"
@@ -3633,7 +3644,7 @@ routes:
     upstream_id: "back-office"
   - id: "back-office-options"
     name: "back-office CORS preflight"
-    uris: ["/apim/back-office/access/*/statistic-scope", "/apim/v1/back-office/access/*/statistic-scope", "/apim/back-office/access/staff/check", "/apim/v1/back-office/access/staff/check", "/apim/back-office/access/staff/scope", "/apim/v1/back-office/access/staff/scope", "/apim/back-office/access/staff/scope/institutions", "/apim/v1/back-office/access/staff/scope/institutions", "/apim/back-office/access/staff/search", "/apim/v1/back-office/access/staff/search", "/apim/back-office/access/student/*/scope", "/apim/v1/back-office/access/student/*/scope", "/apim/back-office/admin/external-users/*/affiliations", "/apim/v1/back-office/admin/external-users/*/affiliations", "/apim/back-office/admin/external-users/*/affiliations/*", "/apim/v1/back-office/admin/external-users/*/affiliations/*", "/apim/back-office/admin/external-users/affiliations", "/apim/v1/back-office/admin/external-users/affiliations", "/apim/back-office/admin/external-users/provision", "/apim/v1/back-office/admin/external-users/provision", "/apim/back-office/admin/groups", "/apim/v1/back-office/admin/groups", "/apim/back-office/admin/groups/*", "/apim/v1/back-office/admin/groups/*", "/apim/back-office/admin/institutions", "/apim/v1/back-office/admin/institutions", "/apim/back-office/admin/institutions/*", "/apim/v1/back-office/admin/institutions/*", "/apim/back-office/admin/statistics/accounts", "/apim/v1/back-office/admin/statistics/accounts", "/apim/back-office/admin/statistics/deployment", "/apim/v1/back-office/admin/statistics/deployment", "/apim/back-office/cgu", "/apim/v1/back-office/cgu", "/apim/back-office/cgu/latest", "/apim/v1/back-office/cgu/latest", "/apim/back-office/config/additional-skills", "/apim/v1/back-office/config/additional-skills", "/apim/back-office/config/additional-skills/setup", "/apim/v1/back-office/config/additional-skills/setup", "/apim/back-office/config/institution/*", "/apim/v1/back-office/config/institution/*", "/apim/back-office/config/traces", "/apim/v1/back-office/config/traces", "/apim/back-office/config/website-content/alert/message", "/apim/v1/back-office/config/website-content/alert/message", "/apim/back-office/config/website-content/build-life-project", "/apim/v1/back-office/config/website-content/build-life-project", "/apim/back-office/config/website-content/setup/alert", "/apim/v1/back-office/config/website-content/setup/alert", "/apim/back-office/config/website-content/setup/build-life-project", "/apim/v1/back-office/config/website-content/setup/build-life-project", "/apim/back-office/external-users", "/apim/v1/back-office/external-users", "/apim/back-office/external-users/*", "/apim/v1/back-office/external-users/*", "/apim/back-office/external-users/*/affiliations", "/apim/v1/back-office/external-users/*/affiliations", "/apim/back-office/external-users/*/contextual-authorizations", "/apim/v1/back-office/external-users/*/contextual-authorizations", "/apim/back-office/external-users/*/contextual-authorizations/types", "/apim/v1/back-office/external-users/*/contextual-authorizations/types", "/apim/back-office/external-users/*/detail", "/apim/v1/back-office/external-users/*/detail", "/apim/back-office/external-users/*/global-authorization", "/apim/v1/back-office/external-users/*/global-authorization", "/apim/back-office/external-users/affiliations", "/apim/v1/back-office/external-users/affiliations", "/apim/back-office/external-users/eppn/*", "/apim/v1/back-office/external-users/eppn/*", "/apim/back-office/external-users/eppn/*/activate", "/apim/v1/back-office/external-users/eppn/*/activate", "/apim/back-office/files", "/apim/v1/back-office/files", "/apim/back-office/groups", "/apim/v1/back-office/groups", "/apim/back-office/groups/*", "/apim/v1/back-office/groups/*", "/apim/back-office/groups/*/program", "/apim/v1/back-office/groups/*/program", "/apim/back-office/groups/*/sub-groups", "/apim/v1/back-office/groups/*/sub-groups", "/apim/back-office/institutions/*", "/apim/v1/back-office/institutions/*", "/apim/back-office/institutions/administrators/*", "/apim/v1/back-office/institutions/administrators/*", "/apim/back-office/seeder/reset", "/apim/v1/back-office/seeder/reset", "/apim/back-office/storage/*", "/apim/v1/back-office/storage/*", "/apim/back-office/tools/available", "/apim/v1/back-office/tools/available", "/apim/back-office/tools/available/*", "/apim/v1/back-office/tools/available/*", "/apim/back-office/tools/local", "/apim/v1/back-office/tools/local", "/apim/back-office/tools/local/*", "/apim/v1/back-office/tools/local/*", "/apim/back-office/tools/local/*/banner", "/apim/v1/back-office/tools/local/*/banner", "/apim/back-office/tools/national", "/apim/v1/back-office/tools/national", "/apim/back-office/tools/national/*", "/apim/v1/back-office/tools/national/*", "/apim/back-office/tools/national/*/banner", "/apim/v1/back-office/tools/national/*/banner", "/apim/health/seeding", "/apim/v1/health/seeding"]
+    uris: ["/apim/back-office/access/*/statistic-scope", "/apim/v1/back-office/access/*/statistic-scope", "/apim/back-office/access/staff/check", "/apim/v1/back-office/access/staff/check", "/apim/back-office/access/staff/scope", "/apim/v1/back-office/access/staff/scope", "/apim/back-office/access/staff/scope/institutions", "/apim/v1/back-office/access/staff/scope/institutions", "/apim/back-office/access/staff/search", "/apim/v1/back-office/access/staff/search", "/apim/back-office/access/student/*/scope", "/apim/v1/back-office/access/student/*/scope", "/apim/back-office/admin/external-users/*/affiliations", "/apim/v1/back-office/admin/external-users/*/affiliations", "/apim/back-office/admin/external-users/*/affiliations/*", "/apim/v1/back-office/admin/external-users/*/affiliations/*", "/apim/back-office/admin/external-users/affiliations", "/apim/v1/back-office/admin/external-users/affiliations", "/apim/back-office/admin/external-users/provision", "/apim/v1/back-office/admin/external-users/provision", "/apim/back-office/admin/groups", "/apim/v1/back-office/admin/groups", "/apim/back-office/admin/groups/*", "/apim/v1/back-office/admin/groups/*", "/apim/back-office/admin/institutions", "/apim/v1/back-office/admin/institutions", "/apim/back-office/admin/institutions/*", "/apim/v1/back-office/admin/institutions/*", "/apim/back-office/admin/statistics/accounts", "/apim/v1/back-office/admin/statistics/accounts", "/apim/back-office/admin/statistics/deployment", "/apim/v1/back-office/admin/statistics/deployment", "/apim/back-office/config/institution/*", "/apim/v1/back-office/config/institution/*", "/apim/back-office/external-users", "/apim/v1/back-office/external-users", "/apim/back-office/external-users/*", "/apim/v1/back-office/external-users/*", "/apim/back-office/external-users/*/affiliations", "/apim/v1/back-office/external-users/*/affiliations", "/apim/back-office/external-users/*/contextual-authorizations", "/apim/v1/back-office/external-users/*/contextual-authorizations", "/apim/back-office/external-users/*/contextual-authorizations/types", "/apim/v1/back-office/external-users/*/contextual-authorizations/types", "/apim/back-office/external-users/*/detail", "/apim/v1/back-office/external-users/*/detail", "/apim/back-office/external-users/*/global-authorization", "/apim/v1/back-office/external-users/*/global-authorization", "/apim/back-office/external-users/affiliations", "/apim/v1/back-office/external-users/affiliations", "/apim/back-office/external-users/eppn/*", "/apim/v1/back-office/external-users/eppn/*", "/apim/back-office/external-users/eppn/*/activate", "/apim/v1/back-office/external-users/eppn/*/activate", "/apim/back-office/groups", "/apim/v1/back-office/groups", "/apim/back-office/groups/*", "/apim/v1/back-office/groups/*", "/apim/back-office/groups/*/program", "/apim/v1/back-office/groups/*/program", "/apim/back-office/groups/*/sub-groups", "/apim/v1/back-office/groups/*/sub-groups", "/apim/back-office/institutions/*", "/apim/v1/back-office/institutions/*", "/apim/back-office/institutions/administrators/*", "/apim/v1/back-office/institutions/administrators/*", "/apim/back-office/seeder/reset", "/apim/v1/back-office/seeder/reset", "/apim/health/seeding", "/apim/v1/health/seeding"]
     methods: ["OPTIONS"]
     priority: 1000
     plugin_config_id: "cors-only"
@@ -4500,6 +4511,13 @@ routes:
       proxy-rewrite:
         regex_uri: ["^/apim(/.*)", "$1"]
     upstream_id: "api"
+  - id: "platform-api-docs"
+    uri: "/apim/avenirs-portfolio-platform/api-docs"
+    methods: ["GET", "OPTIONS"]
+    plugins:
+      proxy-rewrite:
+        regex_uri: ["^/apim(/.*)", "$1"]
+    upstream_id: "platform"
   - id: "back-office-api-docs"
     uri: "/apim/avenirs-portfolio-back-office/api-docs"
     methods: ["GET", "OPTIONS"]
