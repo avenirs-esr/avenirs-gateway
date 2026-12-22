@@ -16,7 +16,7 @@
 //   OPTIONS            préflight CORS, une route par service
 // plus les routes reprises d'Apache (fronts, CAS, swagger) et la spec fusionnée.
 //
-// Écrit aussi conf/openapi-merged.json, la spec fusionnée des services api, back-office,
+// Écrit aussi conf/openapi-merged.json, la spec fusionnée des services api, platform, back-office,
 // interoperability et statistics, servie sous /api-specs/openapi-merged.json.
 //
 // Sources : plugins/*.lua, certs/, et les énumérations
@@ -33,13 +33,16 @@ const ROUTES_DIR = process.env.ROUTES_DIR ? resolve(process.env.ROUTES_DIR) : jo
 const OUTPUT = join(ROUTES_DIR, 'apisix.yaml');
 const MERGED_SPEC = join(ROUTES_DIR, 'openapi-merged.json');
 // Services de la spec fusionnée, dans cet ordre (security n'en fait pas partie).
-const MERGED_SERVICES = ['api', 'back-office', 'interoperability', 'statistics'];
+const MERGED_SERVICES = ['api', 'platform', 'back-office', 'interoperability', 'statistics'];
 const specs = new Map();
 const read = (path) => readFileSync(join(APISIX_DIR, path), 'utf8');
 
 // Ordre conservé d'apisix-init : à chemin et priorité égaux, la première route gagne.
 const SERVICES = [
   { name: 'api', port: 10001, context: 'avenirs-portfolio-api', upstream: 'avenirs-portfolio-api:10000' },
+  // Took over a part of the endpoints of the back-office, under the same paths: listed before it, so
+  // that it serves them even when the deployed back-office still documents them.
+  { name: 'platform', port: 10012, context: 'avenirs-portfolio-platform', upstream: 'avenirs-portfolio-platform:10040' },
   { name: 'back-office', port: 10008, context: 'avenirs-portfolio-back-office', upstream: 'avenirs-portfolio-back-office:10010' },
   { name: 'interoperability', port: 10009, context: 'avenirs-portfolio-interoperability', upstream: 'avenirs-portfolio-interoperability:10020' },
   // Routes aussi exposées sous /security/... (/apim/security, /apim/v1/security).
@@ -90,9 +93,17 @@ async function readSpec(service) {
   return fetchText(url);
 }
 
+// A path served by platform is no longer a path of the back-office.
+function removeTakenOverPaths(backOffice, platform) {
+  for (const path of Object.keys(platform.paths || {})) {
+    if (path.startsWith('/back-office/')) delete backOffice.paths?.[path];
+  }
+}
+
 // Endpoints documentés d'un service : chemin (paramètres remplacés par *) et méthodes.
 async function endpoints(service) {
   const spec = JSON.parse(await readSpec(service));
+  if (service.name === 'back-office') removeTakenOverPaths(spec, specs.get('platform'));
   specs.set(service.name, spec);
   const byUri = new Map();
   for (const [path, operations] of Object.entries(spec.paths || {})) {
@@ -160,6 +171,7 @@ function staticRoutes() {
   });
   return [
     docs('api', 'avenirs-portfolio-api'),
+    docs('platform', 'avenirs-portfolio-platform'),
     docs('back-office', 'avenirs-portfolio-back-office'),
     {
       id: 'merged-api-specs',

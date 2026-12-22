@@ -33,11 +33,11 @@ npm run routes:check   # fails if one of them is not up to date
 
 The generator reads the specifications on the running services, by default those of a local
 srv-dev stack (`http://localhost:<port>/<service>/api-docs`); `SPEC_URL_API`,
-`SPEC_URL_BACK_OFFICE`, `SPEC_URL_INTEROPERABILITY`, `SPEC_URL_SECURITY`, `SPEC_URL_STATISTICS`
+`SPEC_URL_PLATFORM`, `SPEC_URL_BACK_OFFICE`, `SPEC_URL_INTEROPERABILITY`, `SPEC_URL_SECURITY`, `SPEC_URL_STATISTICS`
 point elsewhere. Commit `conf/apisix.yaml` with the change: the pull request shows the routes
 that change.
 
-`conf/openapi-merged.json` is the merged specification of api, back-office, interoperability and
+`conf/openapi-merged.json` is the merged specification of api, platform, back-office, interoperability and
 statistics, served under `/api-specs/openapi-merged.json` (paths relative to `/apim/v1`). A path or
 a component defined differently by two services stops the generation.
 
@@ -48,6 +48,12 @@ the specifications of the deployed services, with the generator of the image
 (`/opt/avenirs-gateway`), and copies them into the running container: APISIX reloads them without
 restarting. The committed files are the routes of the image: used on developer machines, and on a
 server until the next generation. They still have to be updated with `npm run routes`.
+
+### Platform and back-office
+
+`avenirs-portfolio-platform` took over a part of the endpoints of the back-office (tools, terms of
+use, website contents, configurations, files) and kept their paths, `/back-office/...`. A path
+documented by both services is routed to platform.
 
 ## Runtime variables
 
